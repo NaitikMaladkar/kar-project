@@ -29,7 +29,7 @@ jobs:
         run: cargo install dioxus-cli --version 0.6.3 --locked
 
       - name: Build APK
-        run: dx bundle --platform android --package-types apk
+        run: dx build --platform android --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
