@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 0 # Fixes the "couldn't find remote ref" error
+          fetch-depth: 0
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -43,7 +43,7 @@ jobs:
         run: dx build --platform android --release
 
       - name: Upload APK
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           name: robot-controller-apk
           # Using **/*.apk searches all subfolders to find the exact output path automatically
