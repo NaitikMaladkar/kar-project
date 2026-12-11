@@ -9,7 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fixes the "couldn't find remote ref" error
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -20,10 +23,18 @@ jobs:
             i686-linux-android
             x86_64-linux-android
 
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+
       - name: Install Android NDK
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r28b
+          
+      - name: Set NDK Environment Variables
+        run: |
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> $GITHUB_ENV
+          echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> $GITHUB_ENV
 
       - name: Install Dioxus CLI
         run: cargo install dioxus-cli --version 0.6.3 --locked
@@ -35,4 +46,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: robot-controller-apk
-          path: target/dx/robot-controller/release/android/app/build/outputs/apk/release/*.apk
+          # Using **/*.apk searches all subfolders to find the exact output path automatically
+          path: '**/*.apk'
