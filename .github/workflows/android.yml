@@ -35,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: robot-controller-apk
-          path: target/dx/robot-controller/release/android/app/app/build/outputs/apk/release/*.apk
+          path: target/dx/robot-controller/release/android/app/build/outputs/apk/release/*.apk
