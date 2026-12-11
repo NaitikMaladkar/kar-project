@@ -14,6 +14,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Java (Required for Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -40,11 +46,12 @@ jobs:
         run: cargo install dioxus-cli --version 0.6.3 --locked
 
       - name: Build APK
-        run: dx build --platform android --release
+        # Added -v flag to show the real Cargo/Rust error if it fails
+        run: dx build --platform android --release -v
 
       - name: Upload APK
-        uses: actions/checkout@v4
+        uses: actions/upload-artifact@v4
         with:
           name: robot-controller-apk
-          # Using **/*.apk searches all subfolders to find the exact output path automatically
           path: '**/*.apk'
+        
