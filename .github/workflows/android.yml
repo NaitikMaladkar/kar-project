@@ -43,7 +43,7 @@ jobs:
         run: dx build --platform android --release
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/checkout@v6
         with:
           name: robot-controller-apk
           # Using **/*.apk searches all subfolders to find the exact output path automatically
