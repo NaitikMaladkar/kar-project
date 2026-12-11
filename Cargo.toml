@@ -1,0 +1,14 @@
+[package]
+name = "robot-controller"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dioxus = { version = "0.6", features = ["mobile"] }
+anyhow = "1.0.56"
+log = "0.4.11"
+
+# Required for Android builds — do not remove
+[target.'cfg(target_os = "android")'.dependencies]
+openssl = { version = "0.10", features = ["vendored"] }
+android_logger = "0.14"
