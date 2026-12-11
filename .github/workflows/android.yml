@@ -1,0 +1,38 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: >
+            aarch64-linux-android
+            armv7-linux-androideabi
+            i686-linux-android
+            x86_64-linux-android
+
+      - name: Install Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28b
+
+      - name: Install Dioxus CLI
+        run: cargo install dioxus-cli --version 0.6.3 --locked
+
+      - name: Build APK
+        run: dx bundle --platform android --package-types apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-controller-apk
+          path: target/dx/robot-controller/release/android/app/app/build/outputs/apk/release/*.apk
