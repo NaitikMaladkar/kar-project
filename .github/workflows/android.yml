@@ -46,9 +46,9 @@ jobs:
         run: cargo install dioxus-cli --version 0.6.3 --locked
 
       - name: Build APK
-        # Added -v flag to show the real Cargo/Rust error if it fails
-        run: dx build --platform android --release -v
-
+        # Note the '--' before '-v'
+        run: dx build --platform android --release -- -v
+        
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
