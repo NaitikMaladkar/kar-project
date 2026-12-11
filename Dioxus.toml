@@ -1,0 +1,10 @@
+[application]
+name = "robot-controller"
+default_platform = "android"
+
+[web.app]
+title = "Robot Controller"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src"]
